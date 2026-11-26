@@ -14,7 +14,9 @@ Initialized empty Git repository in /home/taha/devops-assignment-1/.git/
 Taha
 taha.khan200075@gmail.com
 ```
-Explanation:
+Explanation: 
+I created a folder, and used git init to track it, which initialized as a local git repository, I then set my name and email for commits to record that I made it. 
+
 
 ## Part 3, Task 2
 Commands:
@@ -54,4 +56,149 @@ nothing added to commit but untracked files present (use "git add" to track)
  create mode 100644 answers.md
 ```
 Explanation:
+I created three files, named README.md, answers.md, and .gitignore, and tested the git ignore. I also created server.log, tmp/ and .env for gitignore.
+The git status showed: untracked files with .gitignore and README.md and answers.md.
+For reference: *.log hides server.log, tmp/ hides the tmp folder, and .env hides .env.
+Some files won't appear because I used gitignore to tell Git not to track the specific files. Usually the files which we don't want to push in every commit.
+Commit is used for version controlling, recording your progress. Whatever I commit is being recorded in the Git.
 
+## Part 2, Task 1
+Commands:
+```
+mkdir -p ~/assignment/linux/data/reports
+mkdir -p ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+```
+Output:
+```
+/home/taha/assignment/linux:
+data
+
+/home/taha/assignment/linux/data:
+archive  reports
+
+/home/taha/assignment/linux/data/archive:
+
+/home/taha/assignment/linux/data/reports:
+```
+Explanation: 
+Created folder "/reports" and "/archive" inside folder "/data", used -p to create missing parent folder. and ran ls -R to list folders and anything in it.
+
+## Part 2, Task 2
+Commands:
+```
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l
+```
+Output:
+```
+total 4
+drwxrwxr-x 4 taha taha 4096 Nov 26 20:51 data
+-rw-r----- 1 taha taha    0 Nov 26 21:58 report.txt
+-rwxr-xr-- 1 taha taha    0 Nov 26 21:58 run.sh
+```
+Explanation:
+Created two files, and set the access permissions, report.txt (640) has Read/Write for owner, Read for group and no rights for others. Whereas run.sh (754) has Read/Write/Execute for owner, Read/Execute for group, and Read rights for others.
+
+![Part 2 Task 2](screenshots/p2t2.png)
+
+## Part 2, Task 3
+Commands:
+```
+cd ~/assignment/linux
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep ERROR server.log | wc -l
+grep WARN server.log | wc -l
+grep ERROR server.log | grep disk
+```
+Output:
+```
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+```
+Explanation:
+Created a simple log file "server.log", and filtered it to count and see specific log levels. The printf 'INFO...' writes 12 lines of simulated INFO, WARN, and ERROR log entries. grep ERROR with | wc -l (to count list lines) containing ERROR (5 lines), grep WARN with | wc -l (to count list lines) containing WARN (2 lines), and grep ERROR with | grep disk to filter for lines containing "ERROR", and narrowed it down to lines that have "disk" as well (three lines of "ERROR disk full").
+
+## Part 2, Task 4
+Commands:
+```
+sleep 600 &
+ps
+kill 19285
+ps
+sleep 600 &
+ps
+kill -9 19320
+ps
+```
+Output:
+```
+    PID TTY          TIME CMD
+   9293 pts/0    00:00:00 bash
+  19285 pts/0    00:00:00 sleep
+  19296 pts/0    00:00:00 ps
+
+[1]+  Terminated                 sleep 600
+
+    PID TTY          TIME CMD
+   9293 pts/0    00:00:00 bash
+  19304 pts/0    00:00:00 ps
+
+[1] 19320
+
+    PID TTY          TIME CMD
+   9293 pts/0    00:00:00 bash
+  19320 pts/0    00:00:00 sleep
+  19322 pts/0    00:00:00 ps
+
+[1]+  Killed                     sleep 600
+
+    PID TTY          TIME CMD
+   9293 pts/0    00:00:00 bash
+  19329 pts/0    00:00:00 ps
+```
+Explanation:
+Started background process (sleep 600 &), then checked active processes and stopped it (kill 19285), normal kill asks the process to shut down, then checked active processes, then again started background process (sleep 600 &), then checked active processes and sent force-kill signal to terminate it (kill 19320) which immediately terminates the process at the OS kernel level, the program cannot intercept it or clean up, then checked active processes. I would use normal kill first for graceful shutdowns so the process can save data and clean up, and, and kill -9 only when the process is completely frozen or ignores normal kill.
+
+![Part 2 Task 4](screenshots/p2t4.png)
+
+## Part 2, Task 5
+Commands:
+```
+whoami
+groups
+sudo apt update
+```
+Output:
+```
+taha
+taha adm cdrom sudo dip plugdev users lpadmin lxd
+[sudo: authenticate] Password:
+Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:3 https://dl.google.com/linux/chrome-stable/deb stable InRelease [2,548 B] 
+Get:4 https://dl.google.com/linux/chrome-stable/deb stable/main amd64 Packages [1,402 B] 
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [764 kB]     
+Get:6 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [165 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [228 kB]              
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [74.4 kB]     
+Get:12 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.8 kB]            
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [917 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [397 kB]                            
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]                          
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1,056 B]                       
+Fetched 3,389 kB in 7s (495 kB/s)                                                                                    
+147 packages can be upgraded. Run 'apt list --upgradable' to see them.
+```
+Explanation: 
+Printed the username of currently logged-in account with "whoami", "groups" listed all the permission groups current user belongs to. sudo apt update: Runs as administrator (sudo) to refresh my system's list of available software packages and updates. This is safer than staying root because elevated permissions apply only to that single command, limiting the damage from accidental typos, stopping background scripts or malware from inheriting full control, and logging exactly which user ran each administrative action.
