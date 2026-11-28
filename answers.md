@@ -62,6 +62,45 @@ For reference: *.log hides server.log, tmp/ hides the tmp folder, and .env hides
 Some files won't appear because I used gitignore to tell Git not to track the specific files. Usually the files which we don't want to push in every commit.
 Commit is used for version controlling, recording your progress. Whatever I commit is being recorded in the Git.
 
+## Part 3, Task 3
+Commands:
+```
+git status
+echo "Practice repository for DevOps." >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update README description"
+git status
+```
+Output:
+```
+On branch main
+nothing to commit, working tree clean
+
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+[main ada45f1] Update README description
+ 1 file changed, 1 insertion(+)
+
+On branch main
+nothing to commit, working tree clean
+
+```
+Explanation:
+I navigated into my repository, appended a line to README.md, staged the change (git add), saved it to history (git commit), and used git status after each step to watch the file transition from modified to staged to clean. After editing, the change was in the working directory, after git add, in the staging area; and after git commit, in the local repository.
+
 ## Part 2, Task 1
 Commands:
 ```
