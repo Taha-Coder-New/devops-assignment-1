@@ -101,6 +101,39 @@ nothing to commit, working tree clean
 Explanation:
 I navigated into my repository, appended a line to README.md, staged the change (git add), saved it to history (git commit), and used git status after each step to watch the file transition from modified to staged to clean. After editing, the change was in the working directory, after git add, in the staging area; and after git commit, in the local repository.
 
+## Part 3, Task 4
+Commands:
+```
+git remote add origin git@github.com:Taha-Coder-New/devops-assignment-1.git
+git push -u origin main
+git remote -v
+git log --oneline
+```
+Output:
+```
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (17/17), done.
+Writing objects: 100% (20/20), 107.38 KiB | 404.00 KiB/s, done.
+Total 20 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), done.
+To github.com:Taha-Coder-New/devops-assignment-1.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+origin	git@github.com:Taha-Coder-New/devops-assignment-1.git (fetch)
+origin	git@github.com:Taha-Coder-New/devops-assignment-1.git (push)
+
+8611bb0 (HEAD -> main, origin/main) Add Part 3 Task 3
+ada45f1 Update README description
+b105cfb Add Part 2 answers
+927ac5b Add draft notes for Part 3 task 1 and 2
+4d90be6 Set up repository with README, answers and gitignore
+```
+Explanation: 
+Created a new repository, and linked my local repository to the GitHub URL using SSH and saved it under the nickname origin, uploaded my main branch to origins through git push -u origin main. and set it as the default destination with -u, so that the future push commands work without extra arguments.
+
 ## Part 2, Task 1
 Commands:
 ```
