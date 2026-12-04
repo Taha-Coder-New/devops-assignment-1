@@ -402,3 +402,28 @@ Hello from B
 ```
 Explanation:
 <<<<<<< HEAD marks the start of the version on my current branch, main (which already included branch-a). ======= separates the two versions. >>>>>>> branch-b marks the end of the version coming from branch-b. Git could not resolve this by itself because both branches changed the same line in different ways, and it could not know which one I wanted. I edited the file to keep both greetings, removed the markers, and committed the result.
+
+## Part 4, Task 4
+Commands:
+```
+echo "Part 6 notes: scripts go in scripts/." >> README.md
+git add README.md
+git commit -m "Add Part 6 notes. Closes #1"
+git push
+```
+Output:
+```
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 351 bytes | 351.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To github.com:Taha-Coder-New/devops-assignment-1.git
+   4677578..2c5ad36  main -> main
+```
+Issue link: https://github.com/Taha-Coder-New/devops-assignment-1/issues/1
+
+Explanation:
+I created an issue titled "Add Part 6 notes" with the documentation label. I then added a note, committed it and pushed it to main. Because the commit message contained "closes #1", GitHub Closes the issue automatically when the commit reached main.
