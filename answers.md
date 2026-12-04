@@ -274,3 +274,60 @@ Fetched 3,389 kB in 7s (495 kB/s)
 ```
 Explanation: 
 Printed the username of currently logged-in account with "whoami", "groups" listed all the permission groups current user belongs to. sudo apt update: Runs as administrator (sudo) to refresh my system's list of available software packages and updates. This is safer than staying root because elevated permissions apply only to that single command, limiting the damage from accidental typos, stopping background scripts or malware from inheriting full control, and logging exactly which user ran each administrative action.
+
+## Part 4, Task 1
+Commands:
+```
+git switch -c add-notes
+echo "My DevOps notes" > notes.md
+git add notes.md
+git commit -m "Add notes.md"
+echo "Branches let me work safely" >> notes.md
+git add notes.md
+git commit -m "Edit notes.md"
+git switch main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+```
+Output:
+```
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Switched to a new branch 'add-notes'
+
+[add-notes fdf2b41] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+ 
+ [add-notes 1f22775] Edit notes.md
+ 1 file changed, 1 insertion(+)
+ 
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+Updating 2c98c2d..1f22775
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+ 
+Deleted branch add-notes (was 1f22775).
+
+* 1f22775 (HEAD -> main) Edit notes.md
+* fdf2b41 Add notes.md
+* 2c98c2d (origin/main) Add Part 3 Task 4 answer
+* 8611bb0 Add Part 3 Task 3
+* ada45f1 Update README description
+* b105cfb Add Part 2 answers
+* 927ac5b Add draft notes for Part 3 task 1 and 2
+* 4d90be6 Set up repository with README, answers and gitignore
+```
+Explanation:
+The merge was a fast-forward. No new commits were made on main after I created add-notes, so Git only had to move the main pointer forward to the latest commit of add-notes. No separate merge commit was needed. I then deleted the branch because its commits are now part of main.
+
+
