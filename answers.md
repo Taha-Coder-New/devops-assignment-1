@@ -292,9 +292,6 @@ git log --oneline --graph
 ```
 Output:
 ```
-Already on 'main'
-Your branch is up to date with 'origin/main'.
-
 On branch main
 Your branch is up to date with 'origin/main'.
 
@@ -330,4 +327,78 @@ Deleted branch add-notes (was 1f22775).
 Explanation:
 The merge was a fast-forward. No new commits were made on main after I created add-notes, so Git only had to move the main pointer forward to the latest commit of add-notes. No separate merge commit was needed. I then deleted the branch because its commits are now part of main.
 
+## Part 4, Task 2
+Commands:
+```
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Add greeting.txt"
+git switch -c branch-a
+echo "Hello from A" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting in branch-a"
+git switch main
+git switch -c branch-b
+echo "Hello from B" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting in branch-b"
+git switch main
+git merge branch-a
+git merge branch-b
+cat greeting.txt
+nano greeting.txt
+cat greeting.txt
+git add greeting.txt
+git commit -m "Resolve greeting conflict, keep both"
+git log --oneline --graph
+```
+Output:
+```
 
+[branch-b 5573ef0] Change greeting in branch-b
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+  
+Updating ffe8b82..28b2427
+Fast-forward
+ greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+[main dcfe056] Resolve greeting conflict, keep both
+
+Hello from A
+Hello from B
+
+*   dcfe056 (HEAD -> main) Resolve greeting conflict, keep both
+|\  
+| * 5573ef0 (branch-b) Change greeting in branch-b
+* | 28b2427 (branch-a) Change greeting in branch-a
+|/  
+* ffe8b82 Add greeting.txt
+* 7b18fd6 Add Part 4 Task 1 answers
+* 1f22775 Edit notes.md
+* fdf2b41 Add notes.md
+* 2c98c2d (origin/main) Add Part 3 Task 4 answer
+* 8611bb0 Add Part 3 Task 3
+* ada45f1 Update README description
+* b105cfb Add Part 2 answers
+* 927ac5b Add draft notes for Part 3 task 1 and 2
+* 4d90be6 Set up repository with README, answers and gitignore
+```
+File with conflict markers:
+```
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+```
+Explanation:
+<<<<<<< HEAD marks the start of the version on my current branch, main (which already included branch-a). ======= separates the two versions. >>>>>>> branch-b marks the end of the version coming from branch-b. Git could not resolve this by itself because both branches changed the same line in different ways, and it could not know which one I wanted. I edited the file to keep both greetings, removed the markers, and committed the result.
