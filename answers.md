@@ -505,3 +505,40 @@ Is it good?
 
 Explanation
 This script backs up the linux folder into a compressed .tar.gz archive. SOURCE and BACKUP_DIR store the folder paths, and TIMESTAMP uses command substitution with date to get the format YYYY-MM-DD-HHMM. The if statement checks whether the source folder exists. If it does not, the script prints an error and exits with code 1. Otherwise, mkdir -p creates the backup folder if it is missing, and tar -czf creates the compressed archive (c = create, z = gzip, f = file name). The -C option makes tar start inside the assignment folder, so the archive stores paths beginning with linux/.
+
+## Part 6, Task 3
+Script (scripts/site_check.sh):
+```
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$CODE" -eq 200 ]; then
+    echo "OK"
+else
+    echo "FAIL $CODE"
+    exit 1
+fi
+```
+Commands:
+```
+chmod +x scripts/site_check.sh
+./scripts/site_check.sh
+echo $?
+sudo systemctl stop apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl start apache2
+```
+Output:
+```
+OK
+0
+FAIL 000
+1
+```
+Explanation:
+This script checks whether the web server at http://localhost is responding. It uses curl with -s for silent mode, -o /dev/null to discard the page content, and -w "%{http_code}" to print only the HTTP status code. Command substitution stores that code in the CODE variable. If the code is 200, the script prints OK. Otherwise, it prints FAIL with the code and exits with code 1.
+
+With apache2 running, the script printed OK and echo $? showed 0, meaning success. After I stopped apache2, it printed FAIL 000 and the exit code was 1. The code 000 means curl received no HTTP response, because the web server was not running. I then started apache2 again.
+
+
