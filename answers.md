@@ -456,3 +456,52 @@ Filesystem      Size  Used Avail Use% Mounted on
 ```
 Explanation:
 The first line, #!/bin/bash, tells the system to run the script with Bash. I used command substitution, $(...), to store the output of hostname in the HOST variable and today's date in the TODAY variable. date +%F gives the date in YYYY-MM-DD format. The script then prints the hostname, the date and the current user (using whoami). Finally, df -h / shows the size, used space and available space of the root filesystem in a human-readable form. I used chmod +x to make the script executable and ran it with ./scripts/sys_report.sh.
+
+## Part 6, Task 2
+Script (scripts/backup_linux.sh):
+```
+#!/bin/bash
+SOURCE="$HOME/assignment/linux"
+BACKUP_DIR="$HOME/assignment/backups"
+TIMESTAMP=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SOURCE" ]; then
+    echo "Error: source folder $SOURCE does not exist"
+    exit 1
+fi
+
+mkdir -p "$BACKUP_DIR"
+tar -czf "$BACKUP_DIR/linux-$TIMESTAMP.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $BACKUP_DIR/linux-$TIMESTAMP.tar.gz"
+```
+Commands:
+```
+chmod +x scripts/backup_linux.sh
+./scripts/backup_linux.sh
+echo $?
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+mv ~/assignment/linux ~/assignment/linux_old
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux_old ~/assignment/linux
+```
+Output:
+Output:
+```
+Backup created: /home/taha/assignment/backups/linux-2026-12-05-1721.tar.gz
+0
+linux/
+linux/run.sh
+linux/data/
+linux/data/archive/
+linux/data/reports/
+linux/report.txt
+linux/server.log
+Error: source folder /home/taha/assignment/linux does not exist
+1
+```
+Explanation:
+Is it good?
+
+Explanation
+This script backs up the linux folder into a compressed .tar.gz archive. SOURCE and BACKUP_DIR store the folder paths, and TIMESTAMP uses command substitution with date to get the format YYYY-MM-DD-HHMM. The if statement checks whether the source folder exists. If it does not, the script prints an error and exits with code 1. Otherwise, mkdir -p creates the backup folder if it is missing, and tar -czf creates the compressed archive (c = create, z = gzip, f = file name). The -C option makes tar start inside the assignment folder, so the archive stores paths beginning with linux/.
