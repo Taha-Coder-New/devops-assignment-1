@@ -427,3 +427,32 @@ Issue link: https://github.com/Taha-Coder-New/devops-assignment-1/issues/1
 
 Explanation:
 I created an issue titled "Add Part 6 notes" with the documentation label. I then added a note, committed it and pushed it to main. Because the commit message contained "closes #1", GitHub Closes the issue automatically when the commit reached main.
+
+## Part 6, Task 1
+Script (scripts/sys_report.sh):
+```
+#!/bin/bash (Shebang)
+HOST=$(hostname)
+TODAY=$(date +%F)
+echo "Hostname: $HOST"
+echo "Date: $TODAY"
+echo "User: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+```
+Commands:
+```
+chmod +x scripts/sys_report.sh
+./scripts/sys_report.sh
+```
+Output:
+```
+Hostname: Precision-7530
+Date: 2026-12-05
+User: taha
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        39G   14G   24G  36% /
+```
+Explanation:
+The first line, #!/bin/bash, tells the system to run the script with Bash. I used command substitution, $(...), to store the output of hostname in the HOST variable and today's date in the TODAY variable. date +%F gives the date in YYYY-MM-DD format. The script then prints the hostname, the date and the current user (using whoami). Finally, df -h / shows the size, used space and available space of the root filesystem in a human-readable form. I used chmod +x to make the script executable and ran it with ./scripts/sys_report.sh.
