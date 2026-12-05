@@ -428,6 +428,183 @@ Issue link: https://github.com/Taha-Coder-New/devops-assignment-1/issues/1
 Explanation:
 I created an issue titled "Add Part 6 notes" with the documentation label. I then added a note, committed it and pushed it to main. Because the commit message contained "closes #1", GitHub Closes the issue automatically when the commit reached main.
 
+## Part 5, Task 1
+Commands:
+```
+sudo systemctl stop apache2
+systemctl status apache2
+systemctl is-active apache2
+sudo systemctl start apache2
+systemctl status apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+journalctl -u apache2 --since today --no-pager
+```
+Output:
+```
+[sudo: authenticate] Password:
+○ apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: inactive (dead) since Sat 2026-12-05 18:09:41 PKT; 7s ago
+   Duration: 29min 52.968s
+ Invocation: 1556ebb6be2d47e6a6fa5c787f6826c8
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 12216 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+    Process: 13566 ExecStop=/usr/sbin/apachectl graceful-stop (code=exited, status=0/SUCCESS)
+   Main PID: 12216 (code=exited, status=0/SUCCESS)
+     Status: "Total requests: 11; Idle/Busy workers 100/0;Requests/sec: 0.00614; Bytes served/sec:  67 B/sec"
+   Mem peak: 9M
+        CPU: 630ms
+
+Dec 05 17:39:47 Precision-7530 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 05 17:39:47 Precision-7530 systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 05 18:09:40 Precision-7530 systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 05 18:09:41 Precision-7530 systemd[1]: apache2.service: Deactivated successfully.
+Dec 05 18:09:41 Precision-7530 systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+
+inactive
+
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-05 18:10:05 PKT; 6s ago
+ Invocation: aaac4e3e3198412eaaec8f060e5e6bc0
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 13606 (apache2)
+     Status: "Processing requests..."
+      Tasks: 55 (limit: 18225)
+     Memory: 6.5M (peak: 7.1M)
+        CPU: 233ms
+     CGroup: /system.slice/apache2.service
+             ├─13606 /usr/sbin/apache2 -k start -DFOREGROUND
+             ├─13609 /usr/sbin/apache2 -k start -DFOREGROUND
+             └─13610 /usr/sbin/apache2 -k start -DFOREGROUND
+
+Dec 05 18:10:05 Precision-7530 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 05 18:10:05 Precision-7530 systemd[1]: Started apache2.service - The Apache HTTP Server.
+
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+enabled
+
+Dec 05 17:31:38 Precision-7530 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 05 17:31:38 Precision-7530 systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 05 17:33:58 Precision-7530 systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 05 17:33:58 Precision-7530 systemd[1]: apache2.service: Deactivated successfully.
+Dec 05 17:33:58 Precision-7530 systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 05 17:37:29 Precision-7530 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 05 17:37:30 Precision-7530 systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 05 17:39:18 Precision-7530 systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 05 17:39:18 Precision-7530 systemd[1]: apache2.service: Deactivated successfully.
+Dec 05 17:39:18 Precision-7530 systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 05 17:39:47 Precision-7530 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 05 17:39:47 Precision-7530 systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 05 18:09:40 Precision-7530 systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 05 18:09:41 Precision-7530 systemd[1]: apache2.service: Deactivated successfully.
+Dec 05 18:09:41 Precision-7530 systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 05 18:10:05 Precision-7530 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 05 18:10:05 Precision-7530 systemd[1]: Started apache2.service - The Apache HTTP Server.
+```
+Explanation:
+systemctl start runs the apache2 service immediately in the current session, but by itself it does not make the service start again after a reboot. systemctl enable sets the service to start automatically at boot, but by itself it does not start the service right away.
+
+![Part 5 Task 1](screenshots/p5t1.png)
+![Part 5 Task 1, enable and logs](screenshots/p5t1b.png)
+
+## Part 5, Task 2
+Commands (first terminal):
+```
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+```
+Output (first terminal):
+```
+staging
+staging
+```
+Commands (new terminal):
+```
+echo $APP_ENV
+printenv APP_ENV
+```
+Output (new terminal):
+```
+
+```
+Explanation:
+In the first terminal, export created the APP_ENV variable with the value staging, so both echo and printenv showed it. In the new terminal, the variable did not exist: echo printed an empty line and printenv printed nothing. This happens because export only affects the current shell and the programs started from it, and a separately opened terminal does not receive it. To make the variable permanent for my user, I would add the line export APP_ENV=staging to the ~/.bashrc file, then open a new terminal or run source ~/.bashrc.
+
+![Part 5 Task 2](screenshots/p5t2.png)
+
+## Part 5, Task 3
+Note: I could not reach a partner's machine, so I used `ssh localhost` (my own PC acting as the second machine). The key pair was created earlier when I set up GitHub, so I did not generate it again.
+
+Commands:
+```
+hostname -I
+ssh-keygen -t ed25519 -C "you@example.com"
+ls -l ~/.ssh/id_ed25519*
+ssh-copy-id localhost
+ssh localhost
+exit
+cd ~
+echo "Hello from Taha" > hello-from-taha.txt
+scp hello-from-taha.txt localhost:~/hello-copy.txt
+cat ~/.ssh/authorized_keys
+```
+Output:
+```
+authorized_keys  id_ed25519  id_ed25519.pub  known_hosts  known_hosts.oldid_ed25519.pub)
+
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: ssh-add -L
+The authenticity of host 'localhost (127.0.0.1)' can't be established.
+ED25519 key fingerprint is: SHA256:cc22+8qXSUjv8aFjaq2B5H0q4+oDU/baWiKyAway0WI
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+taha@localhost's password: 
+
+Number of key(s) added: 1
+
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-44-generic x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+3 devices have a firmware upgrade available.
+Run `fwupdmgr get-upgrades` for more information.
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+138 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+3 devices have a firmware upgrade available.
+Run `fwupdmgr get-upgrades` for more information.
+
+logout
+Connection to localhost closed.
+
+hello-from-taha.txt                           100%   16    14.4KB/s   00:00
+
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBiekyQUm9rKAaoSo1t2Kp50eRUXNwJq62MzYjD1xPw+ you@example.com
+```
+Explanation:
+I used an SSH key pair made of a private key (id_ed25519) and a public key (id_ed25519.pub). I used ssh-copy-id to add my public key to ~/.ssh/authorized_keys, which lists the keys allowed to log in to this account. I then connected with ssh localhost without typing my account password. I used scp to copy hello-from-taha.txt securely over SSH into my home directory, saving it as hello-copy.txt.
+
+The private key must stay private. It should never be shared or committed to Git. The public key is safe to share. If someone got my private key and could unlock it (or it had no passphrase), they could log in as me on any machine or service that trusts the matching public key.
+
+![Part 5 Task 3](screenshots/p5t3.png)
+
+
+
 ## Part 6, Task 1
 Script (scripts/sys_report.sh):
 ```
