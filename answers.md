@@ -468,6 +468,78 @@ Hello from B
 Explanation:
 <<<<<<< HEAD marks the start of the version on my current branch, main (which already included branch-a). ======= separates the two versions. >>>>>>> branch-b marks the end of the version coming from branch-b. Git could not resolve this by itself because both branches changed the same line in different ways, and it could not know which one I wanted. I edited the file to keep both greetings, removed the markers, and committed the result.
 
+## Part 4, Task 3
+
+https://github.com/yaseenizhar/devops-assignment-1/pull/2
+
+https://github.com/Taha-Coder-New/devops-assignment-1/pull/2
+
+## Part 4, Task 3
+Partner: Yaseen (GitHub: yaseenizhar)
+
+My pull request to my partner: https://github.com/yaseenizhar/devops-assignment-1/pull/2
+
+My partner's pull request to me: https://github.com/Taha-Coder-New/devops-assignment-1/pull/2
+
+Commands:
+```
+cd ~
+git clone git@github.com:Taha-Coder-New/devops-assignment-1-fork.git partner-fork
+cd partner-fork
+git switch -c add-taha-tip
+mkdir tips
+gnome-text-editor tips/taha.md
+git add tips/taha.md
+git commit -m "Add Taha's DevOps tips"
+git push -u origin add-taha-tip
+cd ~/devops-assignment-1
+git pull
+ls tips
+```
+Output:
+```
+Cloning into 'partner-fork'...
+remote: Enumerating objects: 71, done.
+remote: Counting objects: 100% (71/71), done.
+remote: Compressing objects: 100% (40/40), done.
+remote: Total 71 (delta 32), reused 60 (delta 21), pack-reused 0 (from 0)
+Receiving objects: 100% (71/71), 136.73 KiB | 94.00 KiB/s, done.
+Resolving deltas: 100% (32/32), done.
+Switched to a new branch 'add-taha-tip'
+[add-taha-tip 30d9dde] Add Taha's DevOps tips
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/taha.md
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 454 bytes | 227.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote:
+remote: Create a pull request for 'add-taha-tip' on GitHub by visiting:
+remote:      https://github.com/Taha-Coder-New/devops-assignment-1-fork/pull/new/add-taha-tip
+remote:
+To github.com:Taha-Coder-New/devops-assignment-1-fork.git
+ * [new branch]      add-taha-tip -> add-taha-tip
+branch 'add-taha-tip' set up to track 'origin/add-taha-tip'.
+remote: Enumerating objects: 6, done.
+remote: Counting objects: 100% (6/6), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 5 (delta 1), reused 4 (delta 1), pack-reused 0 (from 0)
+Unpacking objects: 100% (5/5), 1.30 KiB | 333.00 KiB/s, done.
+From github.com:Taha-Coder-New/devops-assignment-1
+   e9f2b8b..d11fcfe  main       -> origin/main
+Updating e9f2b8b..d11fcfe
+Fast-forward
+ tips/yaseen.md | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/yaseen.md
+yaseen.md
+```
+Explanation:
+I cloned my fork of my partner's repository and created a branch called add-taha-tip, so my changes stayed separate from main. I added tips/taha.md with three lines of DevOps advice, committed it and pushed the branch to my fork. I then opened a pull request to my partner's repository with a title and description. My partner opened a pull request to my repository. I reviewed it with two comments, including one on a specific line, approved it and merged it. Finally, I ran git pull to bring the merged change to my computer, and ls tips showed yaseen.md.
+
 ## Part 4, Task 4
 Commands:
 ```
