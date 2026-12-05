@@ -1,138 +1,67 @@
-## Part 3, Task 1
-Commands:
-```
-$ mkdir ~/devops-assignment-1
-$ cd ~/devops-assignment-1
-$ git init -b main
+# ASSIGNMENT : 1
 
-$ git config --global user.name "Taha"
-$ git config --global user.email "taha.khan200075@gmail.com"
-```
-Output:
-```
-Initialized empty Git repository in /home/taha/devops-assignment-1/.git/
-Taha
-taha.khan200075@gmail.com
-```
-Explanation: 
-I created a folder, and used git init to track it, which initialized as a local git repository, I then set my name and email for commits to record that I made it. 
+## DEVOPS
 
+---
+*Submitted By:*  
+Muhammad Taha Khan
 
-## Part 3, Task 2
-Commands:
-```
-$ echo "# DevOps Assignment 1" > README.md
-$ touch answers.md
-$ printf '*.log\ntmp/\n.env\n' > .gitignore
-$ echo "test log" > server.log
-$ mkdir tmp
-$ echo "temporary" > tmp/test.txt
-$ echo "SECRET=example" > .env
-$ git status
+*Student ID:*  
+65996
 
-$ git add .
+*Program:*  
+DevOps
 
-$ git commit -m "Set up repository with README, answers and gitignore"
-```
-Output:
-```
-On branch main
+*Submitted To:*  
+MUHAMMAD OWAIS HASSAN
 
-No commits yet
+*GitHub Repository:*  
+https://github.com/Taha-Coder-New/devops-assignment-1
 
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	.gitignore
-	README.md
-	answers.md
+*Partner's Name:*  
+Muhammad Yaseen Izhar
 
-nothing added to commit but untracked files present (use "git add" to track)
-```
-```
-[main (root-commit) 4d90be6] Set up repository with README, answers and gitignore
- 3 files changed, 4 insertions(+)
- create mode 100644 .gitignore
- create mode 100644 README.md
- create mode 100644 answers.md
-```
-Explanation:
-I created three files, named README.md, answers.md, and .gitignore, and tested the git ignore. I also created server.log, tmp/ and .env for gitignore.
-The git status showed: untracked files with .gitignore and README.md and answers.md.
-For reference: *.log hides server.log, tmp/ hides the tmp folder, and .env hides .env.
-Some files won't appear because I used gitignore to tell Git not to track the specific files. Usually the files which we don't want to push in every commit.
-Commit is used for version controlling, recording your progress. Whatever I commit is being recorded in the Git.
+*Date of Submission:*  
+6 December 2026
+---
 
-## Part 3, Task 3
-Commands:
-```
-git status
-echo "Practice repository for DevOps." >> README.md
-git status
-git add README.md
-git status
-git commit -m "Update README description"
-git status
-```
-Output:
-```
-On branch main
-nothing to commit, working tree clean
+### END OF TITLE PAGE
 
-On branch main
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   README.md
+## Part 1
 
-no changes added to commit (use "git add" and/or "git commit -a")
+### Question 1
+Problem 1: Development and operations teams work in separate silos. Developers want to release changes quickly, while operations wants stability, which leads to poor communication and blame when something fails.
+How DevOps fixes it: Both teams share responsibility for the software from development to production, with common goals and regular communication.
 
-On branch main
-Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-	modified:   README.md
+Problem 2: Releases are manual, large and infrequent, so they are slow, error-prone and hard to troubleshoot.
+How DevOps fixes it: It automates building, testing and deployment (CI/CD) and releases small changes often, so errors are found and fixed sooner.
 
-[main ada45f1] Update README description
- 1 file changed, 1 insertion(+)
+### Question 2
+1. Plan: Define requirements, set priorities and track tasks (for example, GitHub Issues).
+2. Code: Write the software and manage changes with version control (Git, GitHub).
+3. Build: Compile and package the code into something that can run (for example, Maven or Docker).
+4. Test: Run automated tests to find bugs early (for example, Selenium or JUnit).
+5. Release: Approve and version a tested build so it is ready for deployment (for example, GitHub Releases).
+6. Deploy: Install the release on servers or production (for example, Ansible or Kubernetes).
+7. Operate: Keep the application and infrastructure running, and manage configuration and scaling (for example, Linux services).
+8. Monitor: Collect logs and metrics, detect problems and feed the findings back into planning (for example, Prometheus or Grafana).
 
-On branch main
-nothing to commit, working tree clean
+### Question 3
+- Culture: Teams collaborate, share responsibility and learn from failures without blaming people.
+- Automation: Repetitive work such as testing, deployment and backups is automated.
+- Lean: Work in small batches, reduce waste and remove bottlenecks.
+- Measurement: Use data such as deployment frequency and failure rate to guide improvements.
+- Sharing: Teams share knowledge, tools, feedback and lessons learned.
 
-```
-Explanation:
-I navigated into my repository, appended a line to README.md, staged the change (git add), saved it to history (git commit), and used git status after each step to watch the file transition from modified to staged to clean. After editing, the change was in the working directory, after git add, in the staging area; and after git commit, in the local repository.
+### Question 4
+(a) DORA metrics:
+- Speed: Deployment frequency (how often code is deployed) and lead time for changes (time from commit to running in production).
+- Stability: Change failure rate (percentage of deployments that cause a failure) and time to restore service (how long recovery takes).
 
-## Part 3, Task 4
-Commands:
-```
-git remote add origin git@github.com:Taha-Coder-New/devops-assignment-1.git
-git push -u origin main
-git remote -v
-git log --oneline
-```
-Output:
-```
-Enumerating objects: 20, done.
-Counting objects: 100% (20/20), done.
-Delta compression using up to 12 threads
-Compressing objects: 100% (17/17), done.
-Writing objects: 100% (20/20), 107.38 KiB | 404.00 KiB/s, done.
-Total 20 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
-remote: Resolving deltas: 100% (6/6), done.
-To github.com:Taha-Coder-New/devops-assignment-1.git
- * [new branch]      main -> main
-branch 'main' set up to track 'origin/main'.
-
-origin	git@github.com:Taha-Coder-New/devops-assignment-1.git (fetch)
-origin	git@github.com:Taha-Coder-New/devops-assignment-1.git (push)
-
-8611bb0 (HEAD -> main, origin/main) Add Part 3 Task 3
-ada45f1 Update README description
-b105cfb Add Part 2 answers
-927ac5b Add draft notes for Part 3 task 1 and 2
-4d90be6 Set up repository with README, answers and gitignore
-```
-Explanation: 
-Created a new repository, and linked my local repository to the GitHub URL using SSH and saved it under the nickname origin, uploaded my main branch to origins through git push -u origin main. and set it as the default destination with -u, so that the future push commands work without extra arguments.
+(b) Three Ways:
+- Automated test that fails a push within minutes: Second Way (Feedback), because the developer learns about the problem quickly and can fix it.
+- Blameless review after an outage: Third Way (Continual Learning and Experimentation), because the team learns from failure and improves the system.
+- Small daily releases instead of one big quarterly release: First Way (Flow), because small batches move to users faster and with less risk.
 
 ## Part 2, Task 1
 Commands:
@@ -274,6 +203,142 @@ Fetched 3,389 kB in 7s (495 kB/s)
 ```
 Explanation: 
 Printed the username of currently logged-in account with "whoami", "groups" listed all the permission groups current user belongs to. sudo apt update: Runs as administrator (sudo) to refresh my system's list of available software packages and updates. This is safer than staying root because elevated permissions apply only to that single command, limiting the damage from accidental typos, stopping background scripts or malware from inheriting full control, and logging exactly which user ran each administrative action.
+
+## Part 3, Task 1
+Commands:
+```
+$ mkdir ~/devops-assignment-1
+$ cd ~/devops-assignment-1
+$ git init -b main
+
+$ git config --global user.name "Taha"
+$ git config --global user.email "taha.khan200075@gmail.com"
+```
+Output:
+```
+Initialized empty Git repository in /home/taha/devops-assignment-1/.git/
+Taha
+taha.khan200075@gmail.com
+```
+Explanation: 
+I created a folder, and used git init to track it, which initialized as a local git repository, I then set my name and email for commits to record that I made it. 
+
+
+## Part 3, Task 2
+Commands:
+```
+$ echo "# DevOps Assignment 1" > README.md
+$ touch answers.md
+$ printf '*.log\ntmp/\n.env\n' > .gitignore
+$ echo "test log" > server.log
+$ mkdir tmp
+$ echo "temporary" > tmp/test.txt
+$ echo "SECRET=example" > .env
+$ git status
+
+$ git add .
+
+$ git commit -m "Set up repository with README, answers and gitignore"
+```
+Output:
+```
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	README.md
+	answers.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+```
+[main (root-commit) 4d90be6] Set up repository with README, answers and gitignore
+ 3 files changed, 4 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 answers.md
+```
+Explanation:
+I created three files, named README.md, answers.md, and .gitignore, and tested the git ignore. I also created server.log, tmp/ and .env for gitignore.
+The git status showed: untracked files with .gitignore and README.md and answers.md.
+For reference: *.log hides server.log, tmp/ hides the tmp folder, and .env hides .env.
+Some files won't appear because I used gitignore to tell Git not to track the specific files. Usually the files which we don't want to push in every commit.
+Commit is used for version controlling, recording your progress. Whatever I commit is being recorded in the Git.
+
+## Part 3, Task 3
+Commands:
+```
+git status
+echo "Practice repository for DevOps." >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update README description"
+git status
+```
+Output:
+```
+On branch main
+nothing to commit, working tree clean
+
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+[main ada45f1] Update README description
+ 1 file changed, 1 insertion(+)
+
+On branch main
+nothing to commit, working tree clean
+
+```
+Explanation:
+I navigated into my repository, appended a line to README.md, staged the change (git add), saved it to history (git commit), and used git status after each step to watch the file transition from modified to staged to clean. After editing, the change was in the working directory, after git add, in the staging area; and after git commit, in the local repository.
+
+## Part 3, Task 4
+Commands:
+```
+git remote add origin git@github.com:Taha-Coder-New/devops-assignment-1.git
+git push -u origin main
+git remote -v
+git log --oneline
+```
+Output:
+```
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (17/17), done.
+Writing objects: 100% (20/20), 107.38 KiB | 404.00 KiB/s, done.
+Total 20 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), done.
+To github.com:Taha-Coder-New/devops-assignment-1.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+origin	git@github.com:Taha-Coder-New/devops-assignment-1.git (fetch)
+origin	git@github.com:Taha-Coder-New/devops-assignment-1.git (push)
+
+8611bb0 (HEAD -> main, origin/main) Add Part 3 Task 3
+ada45f1 Update README description
+b105cfb Add Part 2 answers
+927ac5b Add draft notes for Part 3 task 1 and 2
+4d90be6 Set up repository with README, answers and gitignore
+```
+Explanation: 
+Created a new repository, and linked my local repository to the GitHub URL using SSH and saved it under the nickname origin, uploaded my main branch to origins through git push -u origin main. and set it as the default destination with -u, so that the future push commands work without extra arguments.
 
 ## Part 4, Task 1
 Commands:
@@ -602,8 +667,6 @@ I used an SSH key pair made of a private key (id_ed25519) and a public key (id_e
 The private key must stay private. It should never be shared or committed to Git. The public key is safe to share. If someone got my private key and could unlock it (or it had no passphrase), they could log in as me on any machine or service that trusts the matching public key.
 
 ![Part 5 Task 3](screenshots/p5t3.png)
-
-
 
 ## Part 6, Task 1
 Script (scripts/sys_report.sh):
