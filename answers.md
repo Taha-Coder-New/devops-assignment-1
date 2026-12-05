@@ -541,4 +541,46 @@ This script checks whether the web server at http://localhost is responding. It 
 
 With apache2 running, the script printed OK and echo $? showed 0, meaning success. After I stopped apache2, it printed FAIL 000 and the exit code was 1. The code 000 means curl received no HTTP response, because the web server was not running. I then started apache2 again.
 
+## Part 6, Task 4
+Commands:
+```
+crontab -e
+sudo systemctl start apache2
+crontab -l
+tail ~/assignment/cron.log
+```
+Cron line used:
+```
+*/2 * * * * /home/taha/devops-assignment-1/scripts/site_check.sh >> /home/taha/assignment/cron.log 2>&1
+```
+Output:
+```
+no crontab for taha - using an empty one
+Select an editor.  To change later, run select-editor again.
+  1. /bin/nano        <---- easiest
+  2. /usr/bin/vim.tiny
+  3. /bin/ed
+
+Choose 1-3 [1]: 1
+crontab: installing new crontab
+
+*/2 * * * * /home/taha/devops-assignment-1/scripts/site_check.sh >> /home/taha/assignment/cron.log 2>&1
+
+OK
+OK
+OK
+OK
+OK
+OK
+```
+Time fields (written, not installed):
+```
+(a) Every day at 14:30:               30 14 * * *
+(b) Every Monday to Friday at 06:00:  0 6 * * 1-5
+```
+Explanation:
+Cron runs commands automatically on a schedule. I used crontab -e to add a job that runs site_check.sh every 2 minutes (*/2 in the minute field). The other four fields are *, meaning every hour, day of the month, month and day of the week. I used absolute paths because cron runs with a limited environment and may not start in the folder I expect. The >> operator appends the output to cron.log without overwriting it, and 2>&1 sends error messages to the same file. I checked the job with crontab -l and viewed the log with tail. The repeated OK lines show that the script ran several times and the web server returned status 200.
+
+The five cron time fields are minute, hour, day of month, month and day of week. In (a), 30 14 * * * means 14:30 every day. In (b), 0 6 * * 1-5 means 06:00 from Monday (1) to Friday (5).
+
 
